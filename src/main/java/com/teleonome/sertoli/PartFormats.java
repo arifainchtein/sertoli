@@ -118,6 +118,15 @@ public class PartFormats {
 		BY_TYPE.put("SFTPPublisher", new Field[] {
 				req("SFTP Server Ip Address", STRING, ""), req("SFTP Key File Name", STRING, ""),
 				req("Processing Queue Position", INT, "") });
+		BY_TYPE.put("FieldPacketReceiver", new Field[] {
+				req("Processing Queue Position", INT, ""),
+				req("Listen Port", INT, "the HTTP port senders (Paula) post field packet zips to; default 8095"),
+				req("Field Packets Directory", STRING, "inbox/, store/, rejected/ and plants/ (the records) go here"),
+				req("Accepted Packet Types", STRING, "comma separated Packet Types, e.g. SoilVisit; others are refused"),
+				opt("Secret File", STRING, "only without a mother microcontroller (codes are checked by Annabelle's ESP32): a file with the base32 secret; default none"),
+				opt("Maximum Packet Megabytes", INT, "default 20"),
+				opt("Prepare Evaluation Position", INT, "the post-pulse action that raises the ingest mutation; default 1"),
+				opt("Ingest Evaluation Position", INT, "the mutation's action; default 5") });
 		BY_TYPE.put("DigitalStablesPublisher", new Field[] {
 				req("Processing Queue Position", INT, ""),
 				req("Upload To DigitalStables", BOOLEAN, "false: nothing is queued or sent"),
@@ -134,9 +143,13 @@ public class PartFormats {
 				req("Container Page Identity", STRING, "the page"),
 				req("Panels", LIST, "", req("Processor", STRING, "the panel generator"), opt("Values", LIST, "")) });
 		BY_TYPE.put("HumanInterfacePages", new Field[] {
-				opt("Panel In Page Position", INT, "the Home Page Pills Panel on the Home Page; default 3"),
+				opt("Panel In Page Position", INT, "the Home Page Pills Panel on the Home Page; default 1, above the telepathons"),
 				opt("Show Map", BOOLEAN, "the Map pill (devices placed by their telepathons' Latitude and Longitude); default true"),
 				opt("Allow New Pages", BOOLEAN, "offer + New tab; default true") });
+		BY_TYPE.put("PanelPosition", new Field[] {
+				req("Page", STRING, "the Human Interface page, e.g. Home Page"),
+				req("Panel", STRING, "the panel dene on it, e.g. Home Page Pills Panel"),
+				req("Panel In Page Position", INT, "where it goes; the lowest is drawn first") });
 		BY_TYPE.put("WaterNetworks", new Field[] {
 				opt("Pill Position", INT, "where the water network pills go in the Home Page Pills; default 3"),
 				opt("Allow New Water Networks", BOOLEAN, "offer + Water network; default true"),

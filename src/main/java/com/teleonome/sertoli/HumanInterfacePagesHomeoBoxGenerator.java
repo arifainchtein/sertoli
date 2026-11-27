@@ -85,7 +85,7 @@ public class HumanInterfacePagesHomeoBoxGenerator extends HomeboxGenerator {
 		JSONObject panel = dene(denes, PILLS_PANEL, null, new Identity(EGG, TeleonomeConstants.NUCLEI_HUMAN_INTERFACE, "Home Page").toString());
 		word(panel, "Pills Panel Pointer", pillsChain, TeleonomeConstants.DATATYPE_DENE_POINTER, TeleonomeConstants.DENEWORD_TYPE_PANEL_DENECHAIN_POINTER);
 		word(panel, "Pills Panel Style", PILLS_STYLE, TeleonomeConstants.DATATYPE_STRING, TeleonomeConstants.DENEWORD_TYPE_PANEL_VISUALIZATION_STYLE);
-		word(panel, TeleonomeConstants.DENEWORD_TYPE_PANEL_IN_PAGE_POSITION, part.optInt("Panel In Page Position", 3), TeleonomeConstants.DATATYPE_INTEGER,
+		word(panel, TeleonomeConstants.DENEWORD_TYPE_PANEL_IN_PAGE_POSITION, part.optInt("Panel In Page Position", 1), TeleonomeConstants.DATATYPE_INTEGER,
 				TeleonomeConstants.DENEWORD_TYPE_PANEL_IN_PAGE_POSITION);
 		word(panel, "Visible", true, TeleonomeConstants.DATATYPE_BOOLEAN, null);
 
